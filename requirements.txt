@@ -1,0 +1,13 @@
+# Streamlit Community Cloud reads this file to install dependencies.
+# It mirrors pyproject.toml: -e . pulls in the leduc package and its core
+# deps (numpy, pandas, pyarrow, matplotlib, tabulate); the entries below add
+# the dashboard-specific ones (streamlit, altair) and pin them so Cloud doesn't
+# resolve to a stale version. Versions match pyproject's lower bounds.
+-e .
+streamlit>=1.57
+altair>=5.0
+pandas>=2.0
+pyarrow>=14.0
+numpy>=1.24
+matplotlib>=3.7
+tabulate>=0.9

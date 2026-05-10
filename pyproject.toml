@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leduc-poker-bot"
+version = "0.1.0"
+description = "Imperfect-information poker bot for Leduc Hold'em with CFR solver, simulation pipeline, and analytics."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "pyarrow>=14.0",
+    "matplotlib>=3.7",
+    "tabulate>=0.9",
+]
+
+[project.optional-dependencies]
+# 1.57 is what we test against locally and what Streamlit Community Cloud
+# currently provisions. The width="stretch" / "content" API used in the
+# dashboard requires >=1.42; 1.57 is the safer pin.
+dashboard = ["streamlit>=1.57", "altair>=5.0"]
+dev = ["pytest>=7.4", "ipykernel>=6.25", "jupyter>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
