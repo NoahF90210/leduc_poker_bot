@@ -41,10 +41,17 @@ jobs:
             }
 
             await page.waitForLoadState("networkidle", { timeout: 60000 }).catch(() => {});
-            await page.waitForTimeout(15000);
+            await page.waitForTimeout(30000);
 
-            const body = await page.locator("body").innerText({ timeout: 60000 });
             const expectedText = ["Leduc Bot", "Hands simulated", "CFR iterations"];
+            let body = await page.locator("body").innerText({ timeout: 60000 }).catch(() => "");
+
+            // Streamlit Community Cloud wraps public apps in an iframe. The
+            // dashboard text usually lives inside that frame, not on the outer
+            // shell page, so check the app frame before deciding the wake failed.
+            const appFrame = page.frameLocator('iframe[title="streamlitApp"]');
+            const frameBody = await appFrame.locator("body").innerText({ timeout: 60000 }).catch(() => "");
+            body = `${body}\n${frameBody}`;
 
             if (!expectedText.some((text) => body.includes(text))) {
               throw new Error("Streamlit app did not render expected dashboard content.");
